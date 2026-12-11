@@ -1,21 +1,21 @@
-# Graph Report - sales-call-tracker  (2026-11-17)
+# Graph Report - sales-call-tracker  (2026-12-11)
 
 ## Corpus Check
-- 522 files · ~924,875 words
+- 522 files · ~925,018 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4652 nodes · 9678 edges · 305 communities (266 shown, 39 thin omitted)
+- 4654 nodes · 9682 edges · 311 communities (272 shown, 39 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 80 edges (avg confidence: 0.61)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `59d215d1`
+- Built from commit: `20dcc201`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- errors.py
+- logs/routes.py
 - .agents/skills/design-screens/uiux/scripts/core.py
 - create_user_fixture
 - .agents/skills/grill-with-superpower/scripts/server.cjs
@@ -42,7 +42,7 @@
 - test_users.py
 - .claude/skills/design-screens/uiux/scripts/design_system.py
 - seed_fake_data.py
-- do-not-track-screen.tsx
+- settings-screen.tsx
 - Requirements
 - dependencies
 - test_calls.py
@@ -65,10 +65,10 @@
 - search
 - .claude/skills/grill-for-business/SKILL.md
 - Requirement: Name-and-password login
-- tracking/index.ts
+- use-call-history.ts
 - app/src/features/auth/index.ts
 - Requirement: Office-hours gate at call sync
-- use-scheduled-reminders.ts
+- app-navigator.tsx
 - DesignSystemGenerator
 - Visual Companion Guide
 - Write Tasks — Planning and Task Breakdown
@@ -88,7 +88,7 @@
 - dependencies
 - Salesperson View (Android app "Apex Sales Call")
 - components.json
-- calls/services.py
+- Call
 - person-page.tsx
 - Requirement: Notes popup before a call
 - call-janitor.ts
@@ -110,12 +110,12 @@
 - Grill with Osmani — the intent interview
 - How to Start the App (Android + Local Backend)
 - .claude/settings.json
-- ._apply_reasoning
+- parse_decision_rules
 - Grill with Osmani — the intent interview
 - React + TypeScript Code Style & Standards
 - post-call-dialog.tsx
 - dialer-screen.tsx
-- my-list-db.ts
+- tracking/index.ts
 - React + TypeScript Code Style & Standards
 - stats.api.ts
 - API contracts
@@ -203,7 +203,7 @@
 - Requirement: Person calls-by-hour chart
 - Requirement: Person performance table
 - scheduled-screen.tsx
-- my-list-view.tsx
+- upload-numbers-dialog.tsx
 - Requirement: Top 5 people by talk time
 - graphify reference: GitHub clone and cross-repo merge
 - graphify reference: transcribe video and audio
@@ -258,14 +258,14 @@
 - Requirement: Call outcome reaches the lead
 - Requirement: CSV upload into lead pool
 - Requirement: Lead resolution via call sync
-- use-reminder-press.ts
+- app-event.ts
 - Requirement: Lead pool manager summary
 - Requirement: Lead scheduling
 - Requirement: Next-lead serving — priority order
 - ._apply_reasoning
 - UI/UX Pro Max - Design Intelligence
-- lead-call-card.tsx
-- Requirement: Person view KPI cards
+- call-submit.ts
+- logs/services.py
 - Requirement: Shared post-call popup on every flow
 - Requirement: Interested and Do-not-call cards open their lists
 - clsx
@@ -283,7 +283,7 @@
 - API Format — the one saving shape for `agent-doc/api.md`
 - Requirement: Do-not-track list
 - extensions.py
-- _row_identities
+- _suggest_identities
 - Requirement: Batch sync to server
 - Requirement: Call-log matching — Path 1 (real-time)
 - Requirement: Server-side call ingestion
@@ -298,12 +298,18 @@
 - Requirement: Served lead carries its stored note
 - Requirement: Team day-by-day graph
 - @tanstack/react-query
-- app/src/config/app-config.ts
-- MyStatsContent
-- _select_palette_for_mode
-- axios
+- dialer/index.ts
+- dashboard/routes.py
+- person_services.py
+- errors.py
+- my-list-numbers-screen.tsx
 - Requirement: Day-by-day tables manager-only
 - Requirement: Person day-by-day graph
+- generate_design_system
+- my-list-db.test.ts
+- calls/routes.py
+- Requirement: Team totals include deactivated people's calls
+- class-variance-authority
 
 ## God Nodes (most connected - your core abstractions)
 1. `create_user_fixture()` - 110 edges
@@ -320,25 +326,25 @@
 ## Surprising Connections (you probably didn't know these)
 - `useAuth()` --indirect_call--> `loginUser()`  [INFERRED]
   app/src/features/auth/hooks/use-auth.ts → web/src/features/auth/api/auth.api.ts
-- `AuthenticatedApp()` --calls--> `useCallTracker()`  [EXTRACTED]
-  app/src/app/navigation/root-navigator.tsx → app/src/features/tracking/hooks/use-call-tracker.ts
 - `ScheduleChoiceRow()` --calls--> `cn()`  [EXTRACTED]
   app/src/features/dialer/components/post-call-dialog.tsx → app/src/lib/utils.ts
 - `OutcomeChoiceChip()` --calls--> `cn()`  [EXTRACTED]
   app/src/features/dialer/components/post-call-dialog.tsx → app/src/lib/utils.ts
-- `SubTabButton()` --calls--> `cn()`  [EXTRACTED]
-  app/src/features/dialer/screens/dialer-screen.tsx → app/src/lib/utils.ts
+- `BookingTag()` --calls--> `cn()`  [EXTRACTED]
+  app/src/features/scheduled/screens/scheduled-screen.tsx → app/src/lib/utils.ts
+- `NotesPopupSwitch()` --calls--> `cn()`  [EXTRACTED]
+  app/src/features/stats/screens/settings-screen.tsx → app/src/lib/utils.ts
 
 ## Import Cycles
 - 4-file cycle: `app/src/features/dialer/index.ts -> app/src/features/dialer/screens/dialer-screen.tsx -> app/src/features/my-list/index.ts -> app/src/features/my-list/components/my-list-numbers-screen.tsx -> app/src/features/dialer/index.ts`
 - 5-file cycle: `app/src/features/dialer/hooks/use-my-list-calling.ts -> app/src/features/my-list/index.ts -> app/src/features/my-list/components/my-list-numbers-screen.tsx -> app/src/features/dialer/index.ts -> app/src/features/dialer/screens/dialer-screen.tsx -> app/src/features/dialer/hooks/use-my-list-calling.ts`
 - 5-file cycle: `app/src/features/dialer/index.ts -> app/src/features/dialer/screens/dialer-screen.tsx -> app/src/features/my-list/index.ts -> app/src/features/my-list/components/my-list-numbers-screen.tsx -> app/src/features/my-list/hooks/use-my-list-numbers.ts -> app/src/features/dialer/index.ts`
 
-## Communities (305 total, 39 thin omitted)
+## Communities (311 total, 39 thin omitted)
 
-### Community 0 - "errors.py"
-Cohesion: 0.08
-Nodes (30): Flask, register_error_handlers(), Any, require_auth(), require_dashboard_manager(), Response, sync_calls(), BaseModel (+22 more)
+### Community 0 - "logs/routes.py"
+Cohesion: 0.27
+Nodes (12): build_csv_download_response(), download_person_logs(), download_team_logs(), get_person_logs(), get, Response, ensure_known_day_name(), PersonLogDownloadQuery (+4 more)
 
 ### Community 1 - ".agents/skills/design-screens/uiux/scripts/core.py"
 Cohesion: 0.10
@@ -357,20 +363,20 @@ Cohesion: 0.06
 Nodes (55): bootstrapPage(), brandMarkup(), broadcast(), browserLauncherForPlatform(), chmodOwnerOnly(), RFC-6455, clients, companionUrl() (+47 more)
 
 ### Community 5 - "my-stats-screen.tsx"
-Cohesion: 0.06
-Nodes (24): CallsByHourChartProps, CallSplitCardProps, ChartPeriod, ChartPeriodInfo, chartPeriodsInfo, ChartPeriodSwitchProps, DirectionDotLegendEntry, DirectionDotLegendProps (+16 more)
+Cohesion: 0.05
+Nodes (27): CallsByHourChartProps, CallSplitCardProps, ChartPeriod, ChartPeriodInfo, chartPeriodsInfo, ChartPeriodSwitchProps, collectPeriodCallsByHour(), collectPeriodStats() (+19 more)
 
 ### Community 6 - "lead-pool-stats.tsx"
 Cohesion: 0.07
 Nodes (36): getLeadsSummary(), uploadLeads(), buildComparisonSubLine(), buildPercentChangePill(), LeadDailyStats(), LeadDailyStatsProps, PercentChangePillData, buildPoolStages() (+28 more)
 
 ### Community 7 - "dashboard/services.py"
-Cohesion: 0.05
-Nodes (121): build_ist_day_windows(), calculate_ist_day_windows(), get_ist_today_start(), IstDayWindow, IstDayWindows, parse_utc_datetime(), datetime, to_ist() (+113 more)
+Cohesion: 0.13
+Nodes (43): build_person_period_block(), accumulate_daily_call_records(), accumulate_people_call_records(), accumulate_team_call_records(), add_user_talk_seconds(), apply_direction_call_to_hourly_bucket(), apply_direction_call_to_metrics(), apply_team_call_to_period_aggregates() (+35 more)
 
 ### Community 8 - "db/index.ts"
 Cohesion: 0.09
-Nodes (49): SyncCall, syncCalls(), SyncCallsResponse, CallHistoryEntry, CallHistoryKeyRow, CallHistoryRowKey, CallHistoryTableRow, insertCallHistoryRow() (+41 more)
+Nodes (48): ClearLocalDataState, useClearLocalData(), CallHistoryEntry, CallHistoryKeyRow, CallHistoryRowKey, CallHistoryTableRow, insertCallHistoryRow(), insertCallHistoryRowInTransaction() (+40 more)
 
 ### Community 9 - "cn"
 Cohesion: 0.10
@@ -397,7 +403,7 @@ Cohesion: 0.07
 Nodes (48): buildCallLogFile(), getPersonDaily(), getPersonDashboard(), getPersonLogFile(), getPersonLogs(), getTeamDaily(), getTeamDashboard(), getTeamLogFile() (+40 more)
 
 ### Community 15 - "auth/services.py"
-Cohesion: 0.16
+Cohesion: 0.12
 Nodes (16): verify_password(), login(), post, Response, LoginRequest, LoginResponse, OfficeHoursWindow, BaseModel (+8 more)
 
 ### Community 16 - "use-post-call-schedule.ts"
@@ -426,7 +432,7 @@ Nodes (31): BM25, _contains_phrase(), detect_domain(), _domain_keywords(), _file
 
 ### Community 22 - "settings/services.py"
 Cohesion: 0.15
-Nodes (24): OfficeHours, get_office_hours(), get, Response, refuse_non_manager(), update_office_hours(), OfficeHoursResponse, BaseModel (+16 more)
+Nodes (25): require_auth(), OfficeHours, get_office_hours(), get, Response, refuse_non_manager(), update_office_hours(), OfficeHoursResponse (+17 more)
 
 ### Community 23 - "devDependencies"
 Cohesion: 0.05
@@ -438,15 +444,15 @@ Nodes (33): create_user_record(), ensure_auxiliary_tables(), Flask, FlaskClient,
 
 ### Community 25 - ".claude/skills/design-screens/uiux/scripts/design_system.py"
 Cohesion: 0.09
-Nodes (33): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+25 more)
+Nodes (31): _contrast_ratio(), _derive_dark_palette(), _detect_page_type(), format_master_md(), format_page_override_md(), _generate_intelligent_overrides(), _palette_is_dark(), persist_design_system() (+23 more)
 
 ### Community 26 - "seed_fake_data.py"
 Cohesion: 0.14
-Nodes (42): Call, apply_schedule(), build_attempt_times_ist(), build_calls_for_lead(), build_extra_calls(), build_ist_datetime(), build_lead_with_calls(), build_leads_and_calls() (+34 more)
+Nodes (41): apply_schedule(), build_attempt_times_ist(), build_calls_for_lead(), build_extra_calls(), build_ist_datetime(), build_lead_with_calls(), build_leads_and_calls(), build_salespeople() (+33 more)
 
-### Community 27 - "do-not-track-screen.tsx"
-Cohesion: 0.10
-Nodes (22): Dialog(), DialogContent(), DialogContentProps, DialogContext, DialogContextValue, DialogDescription(), DialogProps, DialogTextProps (+14 more)
+### Community 27 - "settings-screen.tsx"
+Cohesion: 0.08
+Nodes (31): Dialog(), DialogContent(), DialogContentProps, DialogContext, DialogContextValue, DialogDescription(), DialogProps, DialogTextProps (+23 more)
 
 ### Community 28 - "Requirements"
 Cohesion: 0.07
@@ -458,7 +464,7 @@ Nodes (31): dependencies, axios, class-variance-authority, clsx, nativewind, rea
 
 ### Community 30 - "test_calls.py"
 Cohesion: 0.10
-Nodes (101): now_utc(), run_lead_expiry_job(), fetch_user_session_token(), build_ist_dialed_at(), build_utc_iso_days_from_now(), create_lead_fixture(), create_user_fixture(), Flask (+93 more)
+Nodes (104): now_utc(), release_expired_bookings(), Flask, run_lead_expiry_job(), start_lead_expiry_scheduler(), fetch_user_session_token(), build_ist_dialed_at(), build_utc_iso_days_from_now() (+96 more)
 
 ### Community 31 - "Requirements"
 Cohesion: 0.06
@@ -466,11 +472,11 @@ Nodes (32): call-log-downloads, Purpose, Requirement: Download failure handling,
 
 ### Community 32 - "cn"
 Cohesion: 0.06
-Nodes (48): Button(), ButtonProps, buttonTextVariants, buttonVariants, Card(), CardContent(), CardDescription(), CardFooter() (+40 more)
+Nodes (51): Button(), ButtonProps, buttonTextVariants, buttonVariants, Card(), CardContent(), CardDescription(), CardFooter() (+43 more)
 
 ### Community 33 - "history-screen.tsx"
-Cohesion: 0.07
-Nodes (24): CallRow(), CallRowProps, CallsListProps, formatCallResultLabel(), formatDirectionMark(), formatTalkTimeLabel(), LoadMoreFooterProps, MyListNumberRow() (+16 more)
+Cohesion: 0.10
+Nodes (18): CallHistoryItem, CallRow(), CallRowProps, CallsListProps, formatCallResultLabel(), formatDirectionMark(), formatTalkTimeLabel(), LoadMoreFooterProps (+10 more)
 
 ### Community 34 - "test_do_not_track.py"
 Cohesion: 0.39
@@ -481,24 +487,24 @@ Cohesion: 0.07
 Nodes (26): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Part A - Structural extraction for code files (+18 more)
 
 ### Community 36 - "test_foundation.py"
-Cohesion: 0.11
-Nodes (30): BaseConfig, DevConfig, ProdConfig, get_ist_timezone(), create_app(), create_initial_manager(), drop_table_column_if_exists(), ensure_table_column() (+22 more)
+Cohesion: 0.14
+Nodes (25): BaseConfig, DevConfig, ProdConfig, create_app(), create_initial_manager(), drop_table_column_if_exists(), ensure_table_column(), Flask (+17 more)
 
 ### Community 37 - "What You Must Do When Invoked"
 Cohesion: 0.07
 Nodes (26): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Part A - Structural extraction for code files (+18 more)
 
 ### Community 38 - "leads/routes.py"
-Cohesion: 0.25
-Nodes (16): get_next_lead(), get_summary(), get, post, Response, upload_leads(), DayCounts, LeadPoolBucketCounts (+8 more)
+Cohesion: 0.23
+Nodes (17): get_next_lead(), get_summary(), get, post, Response, upload_leads(), DayCounts, LeadPoolBucketCounts (+9 more)
 
 ### Community 39 - "Dimensions"
 Cohesion: 0.08
 Nodes (24): 10. Tech stack — one library per piece, 1. File structure & changes, 1. Gather facts — never ask the user for what you can find, 2. API contracts, 2. Say if this is greenfield or brownfield, 3. Classify the blast radius, 3. Database changes, 4. Build the coverage checklist (+16 more)
 
 ### Community 40 - "User"
-Cohesion: 0.23
-Nodes (27): generate_auth_token(), hash_password(), migrate_legacy_auth_tokens_to_sessions(), Session, reset_lockout_state(), User, clean_lockout_state(), fixture (+19 more)
+Cohesion: 0.22
+Nodes (28): generate_auth_token(), hash_password(), migrate_legacy_auth_tokens_to_sessions(), Session, reset_lockout_state(), User, clean_lockout_state(), fixture (+20 more)
 
 ### Community 41 - "Dimensions"
 Cohesion: 0.08
@@ -525,8 +531,8 @@ Cohesion: 0.08
 Nodes (24): Agent, Bash(git add:*), Bash(git commit:*), Bash(git diff:*), Bash(git log:*), Bash(git show:*), Bash(git status:*), Bash(graphify:*) (+16 more)
 
 ### Community 47 - "search"
-Cohesion: 0.12
-Nodes (23): _exact_match_diagnostic(), _exact_stack_identifier(), _legacy_successor_guidance(), _normalize(), _project_row(), Apply longest-first synonym substitution at token boundaries., Resolve an explicit style identity without opening generic variant ranking., Resolve a deprecated in-domain alias, or expose a cross-domain redirect. (+15 more)
+Cohesion: 0.14
+Nodes (21): _exact_match_diagnostic(), _exact_stack_identifier(), _legacy_successor_guidance(), _normalize(), _project_row(), Apply longest-first synonym substitution at token boundaries., Resolve an explicit style identity without opening generic variant ranking., Resolve a deprecated in-domain alias, or expose a cross-domain redirect. (+13 more)
 
 ### Community 48 - ".claude/skills/grill-for-business/SKILL.md"
 Cohesion: 0.08
@@ -536,25 +542,25 @@ Nodes (23): Anti-Sycophancy Rules, Done — End of Grilling, Important Rules, Op
 Cohesion: 0.08
 Nodes (25): Purpose, Requirement: Login brute-force lockout, Requirement: Manager-only web gate, Requirement: Name-and-password login, Requirement: One session per login, all staying valid, Requirement: Token-gated API access, Requirements, Scenario: Counter reset on success (+17 more)
 
-### Community 50 - "tracking/index.ts"
-Cohesion: 0.09
-Nodes (31): CallHistoryItem, readBookedPhoneNumberSet(), readEntryNotes(), toBookedPhoneNumberSet(), toMarkedHistoryItems(), useCallHistory(), UseCallHistoryResult, useClearMyList() (+23 more)
+### Community 50 - "use-call-history.ts"
+Cohesion: 0.29
+Nodes (9): readBookedPhoneNumberSet(), readEntryNotes(), toBookedPhoneNumberSet(), toMarkedHistoryItems(), useCallHistory(), UseCallHistoryResult, useHistoryOpen(), runHistoryOpenRefresh() (+1 more)
 
 ### Community 51 - "app/src/features/auth/index.ts"
-Cohesion: 0.09
-Nodes (30): App(), displayName, name, userInterfaceStyle, AppNavigator(), navigationRef, AuthenticatedApp(), RootNavigator() (+22 more)
+Cohesion: 0.11
+Nodes (26): LoginResponse, requestLogin(), AuthStatus, LoginResult, toSupportedCountryCode(), buildDefaultOfficeHoursWindow(), isOfficeHoursTimeText(), OfficeHoursWindow (+18 more)
 
 ### Community 52 - "Requirement: Office-hours gate at call sync"
 Cohesion: 0.08
 Nodes (25): Purpose, Requirement: No retroactive cleanup, Requirement: Office-hours gate at call sync, Requirement: Single office-hours window, Requirement: The window reaches the phone without its own endpoint, Requirement: Window update validation, Requirements, Scenario: Applies to every day of the week (+17 more)
 
-### Community 53 - "use-scheduled-reminders.ts"
-Cohesion: 0.19
-Nodes (17): dueBookingCountListeners, notifyDueBookingCountListeners(), readAndStoreDueBookingCount(), refreshDueBookingCount(), subscribeToDueBookingCount(), useDueBookingCount(), attachNotesToReminders(), compareByBookedTimeAsc() (+9 more)
+### Community 53 - "app-navigator.tsx"
+Cohesion: 0.06
+Nodes (43): App(), displayName, name, userInterfaceStyle, AppNavigator(), DialerTabIcon, HistoryTabIcon, MainTabs (+35 more)
 
 ### Community 54 - "DesignSystemGenerator"
-Cohesion: 0.13
-Nodes (11): DesignSystemGenerator, _filter_anti_patterns_for_mode(), Drop "avoid dark mode" advice once dark mode is the resolved answer., Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., Execute searches across multiple domains., Select best matching result based on priority keywords., Extract results list from search result dict. (+3 more)
+Cohesion: 0.12
+Nodes (13): DesignSystemGenerator, _filter_anti_patterns_for_mode(), Drop "avoid dark mode" advice once dark mode is the resolved answer., Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., Execute searches across multiple domains., Find matching reasoning rule for a category., Apply reasoning rules to search results. (+5 more)
 
 ### Community 55 - "Visual Companion Guide"
 Cohesion: 0.10
@@ -618,7 +624,7 @@ Nodes (16): A. Find the Frontier, B. For Each Frontier Task — Create Worktree 
 
 ### Community 70 - "dependencies"
 Cohesion: 0.12
-Nodes (17): lucide-react, react-dom, react-router-dom, recharts, sonner, dependencies, class-variance-authority, lucide-react (+9 more)
+Nodes (17): lucide-react, react-dom, react-router-dom, recharts, sonner, dependencies, axios, lucide-react (+9 more)
 
 ### Community 71 - "Salesperson View (Android app "Apex Sales Call")"
 Cohesion: 0.09
@@ -628,9 +634,9 @@ Nodes (22): Manager View (web), Salesperson View (Android app "Apex Sales Call")
 Cohesion: 0.12
 Nodes (15): aliases, components, hooks, lib, ui, utils, rsc, $schema (+7 more)
 
-### Community 73 - "calls/services.py"
-Cohesion: 0.30
-Nodes (11): extract_call_direction(), extract_call_outcome_choices(), extract_valid_call(), get_ist_start_minute_of_day(), has_invalid_call_duration(), Any, datetime, sync_calls_batch() (+3 more)
+### Community 73 - "Call"
+Cohesion: 0.32
+Nodes (11): Call, extract_call_direction(), extract_call_outcome_choices(), extract_valid_call(), get_ist_start_minute_of_day(), has_invalid_call_duration(), Any, datetime (+3 more)
 
 ### Community 74 - "person-page.tsx"
 Cohesion: 0.08
@@ -641,16 +647,16 @@ Cohesion: 0.08
 Nodes (24): pre-call-notes, Purpose, Requirement: Info icon on list rows, Requirement: Notes popup before a call, Requirement: One note per number, new overrides last, Requirement: The popup switch gates only the popup, Requirements, Scenario: A flip applies from the next call (+16 more)
 
 ### Community 76 - "call-janitor.ts"
-Cohesion: 0.26
-Nodes (15): getAllPendingCalls(), markPendingCallFilled(), completeStalePendingCalls(), getIntentTimeMs(), getOldestIntentTimeMs(), isStaleUnfilledPendingCall(), runJanitorSweep(), startJanitorSweep() (+7 more)
+Cohesion: 0.28
+Nodes (14): markPendingCallFilled(), completeStalePendingCalls(), getIntentTimeMs(), getOldestIntentTimeMs(), isStaleUnfilledPendingCall(), runJanitorSweep(), startJanitorSweep(), strikeUnmatchedPendingCalls() (+6 more)
 
 ### Community 77 - "Requirement: Upload rules"
 Cohesion: 0.29
 Nodes (7): Requirement: Upload rules, Scenario: Clean toast without failures, Scenario: List capped by config, Scenario: Messy input still stores E.164, Scenario: Re-upload re-arms, Scenario: Same number twice in one upload counts once, Scenario: Toast with counts
 
 ### Community 78 - "reminder-settings.ts"
-Cohesion: 0.15
-Nodes (21): requestLegacyDownloadsPermission(), saveMyListCsvToDownloads(), startCallTracking(), stopCallTracking(), useCallTracker(), findMissingPermissions(), requestCallPermissionsStepwise(), usePermissions() (+13 more)
+Cohesion: 0.14
+Nodes (22): AuthenticatedApp(), requestLegacyDownloadsPermission(), saveMyListCsvToDownloads(), startCallTracking(), stopCallTracking(), useCallTracker(), findMissingPermissions(), requestCallPermissionsStepwise() (+14 more)
 
 ### Community 79 - "tasks.md"
 Cohesion: 0.29
@@ -689,7 +695,7 @@ Cohesion: 0.15
 Nodes (12): engines, node, name, private, scripts, android, ios, lint (+4 more)
 
 ### Community 88 - "test_production.py"
-Cohesion: 0.47
+Cohesion: 0.41
 Nodes (9): Flask, FlaskClient, Path, test_api_route_not_found_returns_json(), test_missing_dist_returns_404(), test_missing_static_asset_returns_404(), test_serve_index_html_on_root(), test_serve_spa_client_route() (+1 more)
 
 ### Community 89 - ".agents/settings.json"
@@ -716,9 +722,9 @@ Nodes (10): 1. Start the backend (Flask), 2. Start Metro (JS server), 3. Phone s
 Cohesion: 0.18
 Nodes (10): autoMemoryEnabled, disableArtifact, disableBundledSkills, disableClaudeAiConnectors, disableRemoteControl, disableWorkflows, hooks, PreToolUse (+2 more)
 
-### Community 95 - "._apply_reasoning"
-Cohesion: 0.24
-Nodes (8): Find matching reasoning rule for a category., Apply reasoning rules to search results., apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), Return deterministic mutations and an audit trail; never execute data., Parse the canonical condition -> action-array representation., _validate_action()
+### Community 95 - "parse_decision_rules"
+Cohesion: 0.38
+Nodes (6): apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), Return deterministic mutations and an audit trail; never execute data., Parse the canonical condition -> action-array representation., _validate_action()
 
 ### Community 96 - "Grill with Osmani — the intent interview"
 Cohesion: 0.18
@@ -729,16 +735,16 @@ Cohesion: 0.20
 Nodes (9): File & Component Structure, Folder Rules, Folder Structure, Language, Naming Conventions, React + TypeScript Code Style & Standards, Responsive Design, State & Logic Separation (+1 more)
 
 ### Community 98 - "post-call-dialog.tsx"
-Cohesion: 0.12
-Nodes (17): CallAgainAndSubmitButtonsProps, NotesField(), NotesFieldProps, OutcomeChoiceChip(), OutcomeChoiceChipProps, OutcomeTone, PostCallDialog(), PostCallDialogProps (+9 more)
+Cohesion: 0.10
+Nodes (20): CopyNumberButton(), CopyNumberButtonProps, CallAgainAndSubmitButtonsProps, NotesField(), NotesFieldProps, OutcomeChoiceChip(), OutcomeChoiceChipProps, OutcomeTone (+12 more)
 
 ### Community 99 - "dialer-screen.tsx"
-Cohesion: 0.07
-Nodes (45): Keypad(), keypadCharacters, KeypadProps, PreCallNotesDialog(), PreCallNotesDialogProps, useDialer(), UseDialerResult, useStoredCountry() (+37 more)
+Cohesion: 0.09
+Nodes (29): Keypad(), keypadCharacters, KeypadProps, useDirectCall(), UseDirectCallResult, useMyListCalling(), UseMyListCallingResult, TrackedCallFinisher (+21 more)
 
-### Community 100 - "my-list-db.ts"
-Cohesion: 0.06
-Nodes (35): attachNotesToListNumbers(), useMyListNumbers(), UseMyListNumbersResult, buildMyListCsv(), calledDateFormatter, calledTimeFormatter, csvHeaderRow, buildMyListCsvFileName() (+27 more)
+### Community 100 - "tracking/index.ts"
+Cohesion: 0.08
+Nodes (35): useMyListDownload, attachNotesToListNumbers(), useMyListNumbers(), UseMyListNumbersResult, useMyList(), UseMyListResult, buildMyListCsv(), calledDateFormatter (+27 more)
 
 ### Community 101 - "React + TypeScript Code Style & Standards"
 Cohesion: 0.20
@@ -778,7 +784,7 @@ Nodes (8): Architecture — Modular Monolith, Error Handling, Folder Structure, 
 
 ### Community 110 - "Requirements"
 Cohesion: 0.22
-Nodes (8): Purpose, Requirement: Team response carries no salesperson rows, Requirement: Team totals include deactivated people's calls, Requirements, Scenario: Averages still account for every active salesperson, Scenario: Deactivated person's calls still counted, Scenario: IST day boundary respected, Scenario: No people array in the team response
+Nodes (8): Purpose, Requirement: Person view KPI cards, Requirement: Team response carries no salesperson rows, Requirements, Scenario: Averages rendered from the response, Scenario: Averages still account for every active salesperson, Scenario: No calls in 30 days, Scenario: No people array in the team response
 
 ### Community 111 - "graphify reference: extra exports and benchmark"
 Cohesion: 0.22
@@ -821,8 +827,8 @@ Cohesion: 0.22
 Nodes (8): name, private, scripts, build, dev, preview, type, version
 
 ### Community 122 - "search"
-Cohesion: 0.11
-Nodes (25): _exact_match_diagnostic(), _exact_stack_identifier(), _legacy_successor_guidance(), _load_rows_or_empty(), _normalize(), _project_row(), Apply longest-first synonym substitution at token boundaries., Resolve an explicit style identity without opening generic variant ranking. (+17 more)
+Cohesion: 0.12
+Nodes (23): _exact_match_diagnostic(), _exact_stack_identifier(), _legacy_successor_guidance(), _normalize(), _project_row(), Apply longest-first synonym substitution at token boundaries., Resolve an explicit style identity without opening generic variant ranking., Resolve a deprecated in-domain alias, or expose a cross-domain redirect. (+15 more)
 
 ### Community 123 - "Process"
 Cohesion: 0.25
@@ -893,8 +899,8 @@ Cohesion: 0.43
 Nodes (4): command_has_server_id(), is_brainstorm_server(), mark_stopped(), stop-server.sh script
 
 ### Community 140 - "use-do-not-track-remove.ts"
-Cohesion: 0.29
-Nodes (7): verifyRemovePassword(), DoNotTrackRemoveState, readVerifyPasswordError(), useDoNotTrackRemove(), readRemovePasswordError(), resolveRemoveErrorMessage(), DoNotTrackScreen()
+Cohesion: 0.33
+Nodes (6): verifyRemovePassword(), DoNotTrackRemoveState, readVerifyPasswordError(), useDoNotTrackRemove(), readRemovePasswordError(), resolveRemoveErrorMessage()
 
 ### Community 141 - "How to Build the APK"
 Cohesion: 0.29
@@ -957,8 +963,8 @@ Cohesion: 0.29
 Nodes (6): <module-id>, Purpose, Requirement: [Clear Name of Requirement], Requirements, Scenario: [Error or Boundary Condition], Scenario: [Specific Happy Path or Edge Case]
 
 ### Community 156 - "leads/services.py"
-Cohesion: 0.19
-Nodes (22): Lead, booking_belongs_to_another_user(), clear_lead_claims_and_schedule(), collect_csv_row_values(), find_candidate_lead(), find_or_create_lead_for_call(), get_daily_ist_utc_ranges(), get_ist_day_utc_range() (+14 more)
+Cohesion: 0.21
+Nodes (21): Lead, booking_belongs_to_another_user(), clear_lead_claims_and_schedule(), collect_csv_row_values(), find_candidate_lead(), find_or_create_lead_for_call(), get_daily_ist_utc_ranges(), get_ist_day_utc_range() (+13 more)
 
 ### Community 157 - "Requirement: Calls-by-hour chart"
 Cohesion: 0.33
@@ -1077,20 +1083,20 @@ Cohesion: 0.67
 Nodes (3): Requirement: Person performance table, Scenario: Connected percent rendered from the response, Scenario: Zero dials in a period
 
 ### Community 187 - "scheduled-screen.tsx"
-Cohesion: 0.06
-Nodes (22): DialerTabIcon, HistoryTabIcon, MainTabs, MyStatsTabIcon, ScheduledTabIcon, SettingsTabIcon, TabBarIconComponent, TabIconProps (+14 more)
-
-### Community 188 - "my-list-view.tsx"
 Cohesion: 0.08
-Nodes (28): MyListSummaryCards(), MyListSummaryCardsProps, SummaryCardProps, MyListActionButtonProps, MyListView(), MyListViewProps, buildSourceOptionClasses(), UploadFilePanelProps (+20 more)
+Nodes (17): HistoryScreen(), ScheduledBooking, bookedDayMonthFormatter, bookedTimeFormatter, BookingActionButtonProps, BookingRow(), BookingRowProps, BookingsListProps (+9 more)
+
+### Community 188 - "upload-numbers-dialog.tsx"
+Cohesion: 0.11
+Nodes (21): buildSourceOptionClasses(), UploadFilePanelProps, UploadNumbersDialog(), UploadNumbersDialogProps, UploadPastePanelProps, UploadSource, UploadSourceSwitch(), UploadSourceSwitchProps (+13 more)
 
 ### Community 189 - "Requirement: Top 5 people by talk time"
 Cohesion: 0.67
 Nodes (3): Requirement: Top 5 people by talk time, Scenario: Fewer than five contributors, Scenario: More than five contributors
 
 ### Community 204 - "readStoredCountry"
-Cohesion: 0.10
-Nodes (43): readStoredCountry(), toSupportedCountryCode(), pickNextListNumber(), DoNotTrackState, useDoNotTrack(), readCallHistoryRowKeys(), buildCallKey(), readLastSweptAt() (+35 more)
+Cohesion: 0.12
+Nodes (38): readStoredCountry(), useDialer(), UseDialerResult, useStoredCountry(), extractFirstClipboardNumber(), pickNextListNumber(), DoNotTrackState, useDoNotTrack() (+30 more)
 
 ### Community 205 - "person-logs-table.tsx"
 Cohesion: 0.18
@@ -1106,7 +1112,7 @@ Nodes (13): build_app(), count_calls_for_phone(), delete_lead_and_call_logs(), d
 
 ### Community 212 - "use-lead-post-call.ts"
 Cohesion: 0.09
-Nodes (31): getLoginErrorMessage(), buildNextLeadRequestBody(), fetchNextLead(), isServedLead(), LeadScheduleRequest, NextLeadRequestBody, NextLeadResponseBody, ServedLead (+23 more)
+Nodes (30): getLoginErrorMessage(), buildNextLeadRequestBody(), fetchNextLead(), isServedLead(), LeadScheduleRequest, NextLeadRequestBody, NextLeadResponseBody, ServedLead (+22 more)
 
 ### Community 219 - "person-logs-page.tsx"
 Cohesion: 0.11
@@ -1118,7 +1124,7 @@ Nodes (25): AppException, require_manager(), validate_password_strength(), activ
 
 ### Community 222 - "call-reminders.ts"
 Cohesion: 0.10
-Nodes (28): bookNumberWhenScheduled(), setBookedNumberReminderMock, readIsMyListNumberInterested(), BookingNoteTableRow, deleteScheduledRemindersByLeadIdList(), readAllScheduledReminders(), readReminderList(), saveScheduledReminder() (+20 more)
+Nodes (28): bookNumberWhenScheduled(), setBookedNumberReminderMock, BookingNoteTableRow, deleteScheduledRemindersByLeadIdList(), readAllScheduledReminders(), readReminderList(), saveScheduledReminder(), ScheduledReminder (+20 more)
 
 ### Community 223 - "_select_palette_for_mode"
 Cohesion: 0.22
@@ -1168,9 +1174,9 @@ Nodes (7): Requirement: CSV upload into lead pool, Scenario: Comma-separated val
 Cohesion: 0.33
 Nodes (6): Requirement: Lead resolution via call sync, Scenario: Connected call finishes lead, Scenario: Discarded call leaves the lead unchanged, Scenario: Lead stopped at attempt cap, Scenario: Manual keypad call resolves matching lead, Scenario: Unconnected call increments attempt and locks
 
-### Community 258 - "use-reminder-press.ts"
-Cohesion: 0.16
-Nodes (13): handleInitialReminderNotification(), handlePressedReminderNotifeeEvent(), handlePressedReminderNotification(), readPressedPhoneNumber(), removePressedNumberBooking(), useReminderPress(), bookingsChangedEvent, myListChangedEvent (+5 more)
+### Community 258 - "app-event.ts"
+Cohesion: 0.23
+Nodes (7): bookingsChangedEvent, myListChangedEvent, reminderPressEvent, callEndedEvent, AppEvent, createAppEvent(), EventListener
 
 ### Community 259 - "Requirement: Lead pool manager summary"
 Cohesion: 0.40
@@ -1192,13 +1198,13 @@ Nodes (8): Find matching reasoning rule for a category., Apply reasoning rules t
 Cohesion: 0.18
 Nodes (10): 1. Full design system - the theme, 2. One domain - a single design topic, 3. Stack guidelines - how to build in your framework, Before searching - analyze the request, Design Dials (optional), If a search returns 0 results, Persist for later sessions (optional), Tips for Better Results (+2 more)
 
-### Community 264 - "lead-call-card.tsx"
-Cohesion: 0.25
-Nodes (7): CopyNumberButton(), CopyNumberButtonProps, buildAttemptLabel(), LeadCallCard(), LeadCallCardProps, LeadCallCardVariant, copyPhoneNumberToClipboard()
+### Community 264 - "call-submit.ts"
+Cohesion: 0.15
+Nodes (21): UsePostCallSubmitResult, SyncCall, syncCalls(), SyncCallsResponse, readLastSweptAt(), markPendingCallsSynced(), PendingCall, useSync() (+13 more)
 
-### Community 265 - "Requirement: Person view KPI cards"
-Cohesion: 0.67
-Nodes (3): Requirement: Person view KPI cards, Scenario: Averages rendered from the response, Scenario: No calls in 30 days
+### Community 265 - "logs/services.py"
+Cohesion: 0.17
+Nodes (30): build_ist_day_windows(), calculate_ist_day_windows(), get_ist_timezone(), get_ist_today_start(), IstDayWindow, parse_utc_datetime(), datetime, to_ist() (+22 more)
 
 ### Community 266 - "Requirement: Shared post-call popup on every flow"
 Cohesion: 0.11
@@ -1260,9 +1266,9 @@ Nodes (7): Requirement: Do-not-track list, Scenario: Add button is a bare + icon
 Cohesion: 0.38
 Nodes (10): create_session_record(), create_user_fixture(), Flask, FlaskClient, test_get_office_hours_fresh_database_returns_default_window(), test_office_hours_unauthenticated_rejected(), test_put_office_hours_end_not_after_start_refused(), test_put_office_hours_malformed_body_refused() (+2 more)
 
-### Community 284 - "_row_identities"
-Cohesion: 0.50
-Nodes (4): _exact_row_identity(), Return non-empty public identities from ordinary and alias fields., Return one row whose stable public identity exactly matches the query., _row_identities()
+### Community 284 - "_suggest_identities"
+Cohesion: 0.33
+Nodes (6): _exact_row_identity(), Suggest complete public identities so a retry can bypass score thresholds., Return non-empty public identities from ordinary and alias fields., Return one row whose stable public identity exactly matches the query., _row_identities(), _suggest_identities()
 
 ### Community 285 - "Requirement: Batch sync to server"
 Cohesion: 0.40
@@ -1316,17 +1322,25 @@ Nodes (3): Requirement: Served lead carries its stored note, Scenario: Lead with
 Cohesion: 0.29
 Nodes (7): Requirement: Team day-by-day graph, Scenario: A day with no calls shows an empty bar, Scenario: Day bars use the period counting, Scenario: Deactivated person's calls count, Scenario: No date picking, Scenario: Thirty bars oldest first, Scenario: UTC-stored call lands on its IST day
 
-### Community 299 - "app/src/config/app-config.ts"
-Cohesion: 0.18
-Nodes (17): findLeadPreCallNote(), findPreCallNote(), readLeadPreCallNote(), readListRowNotes(), readStoredNoteForNumber(), readStoredNoteOrNone(), mockSavedValues, readBookingNoteMock (+9 more)
+### Community 299 - "dialer/index.ts"
+Cohesion: 0.14
+Nodes (21): PreCallNotesDialog(), PreCallNotesDialogProps, PendingNotesCall, usePreCallNotes(), UsePreCallNotesResult, findLeadPreCallNote(), findPreCallNote(), readLeadPreCallNote() (+13 more)
 
-### Community 300 - "MyStatsContent"
-Cohesion: 0.67
-Nodes (3): collectPeriodCallsByHour(), collectPeriodStats(), MyStatsContent()
+### Community 300 - "dashboard/routes.py"
+Cohesion: 0.15
+Nodes (28): Any, require_dashboard_manager(), get_person_daily_data(), build_daily_response(), get_person_daily(), get_person_dashboard(), get_team_daily(), get_team_dashboard() (+20 more)
 
-### Community 301 - "_select_palette_for_mode"
+### Community 301 - "person_services.py"
 Cohesion: 0.22
-Nodes (10): _contrast_ratio(), _derive_dark_palette(), _palette_is_dark(), WCAG relative luminance of a #RRGGBB string, or None if unparseable., True when a colors.csv row's Background is a dark surface., WCAG contrast ratio for two hex colors, or None if either is invalid., Keep product brand tokens while deriving accessible dark surfaces., Pick the highest-ranked palette matching the resolved mode. Only the dark case… (+2 more)
+Nodes (24): IstDayWindows, accumulate_person_call_records(), add_outgoing_date_to_active_days(), add_phone_call_totals(), apply_person_call_to_period(), build_avg_per_active_day(), build_person_period_blocks(), build_person_period_hourly_inputs() (+16 more)
+
+### Community 302 - "errors.py"
+Cohesion: 0.18
+Nodes (11): Any, Flask, register_error_handlers(), run_read_request_again(), post, Response, verify_remove_password(), BaseModel (+3 more)
+
+### Community 303 - "my-list-numbers-screen.tsx"
+Cohesion: 0.15
+Nodes (9): MyListNumbersEmptyState(), MyListNumbersEmptyStateProps, MyListNumbersErrorViewProps, MyListNumbersListProps, MyListNumbersScreenHeaderProps, MyListNumbersScreenProps, getMyListFlagLabel(), MyListFlagLabel (+1 more)
 
 ### Community 304 - "Requirement: Day-by-day tables manager-only"
 Cohesion: 0.50
@@ -1336,6 +1350,22 @@ Nodes (4): Requirement: Day-by-day tables manager-only, Scenario: Manager access
 Cohesion: 0.50
 Nodes (4): Requirement: Person day-by-day graph, Scenario: Incoming-only day, Scenario: Person page renders their bars, Scenario: Person with no calls in 30 days
 
+### Community 306 - "generate_design_system"
+Cohesion: 0.13
+Nodes (14): ansi_ljust(), format_ascii_box(), format_markdown(), generate_design_system(), hex_to_ansi(), Convert hex color to ANSI True Color swatch (██) with fallback., Like str.ljust but accounts for zero-width ANSI escape sequences., Create a Unicode section separator: ├─── NAME ───...┤ (+6 more)
+
+### Community 307 - "my-list-db.test.ts"
+Cohesion: 0.18
+Nodes (6): ListNumberDbRowShape, MarkedRowShape, MyListFlagRowShape, MyListNoteRowShape, readStoredCountryMock, runQueryMock
+
+### Community 308 - "calls/routes.py"
+Cohesion: 0.39
+Nodes (6): Response, sync_calls(), BaseModel, SyncCallsRequest, SyncCallsResponse, route
+
+### Community 309 - "Requirement: Team totals include deactivated people's calls"
+Cohesion: 0.67
+Nodes (3): Requirement: Team totals include deactivated people's calls, Scenario: Deactivated person's calls still counted, Scenario: IST day boundary respected
+
 ## Knowledge Gaps
 - **1657 isolated node(s):** `$schema`, `autoMemoryEnabled`, `disableBundledSkills`, `disableWorkflows`, `disableArtifact` (+1652 more)
   These have ≤1 connection - possible missing edges or undocumented components.
@@ -1344,17 +1374,17 @@ Nodes (4): Requirement: Person day-by-day graph, Scenario: Incoming-only day, Sc
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `useAuth()` connect `app/src/features/auth/index.ts` to `router.tsx`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
-- **Why does `loginUser()` connect `router.tsx` to `app/src/features/auth/index.ts`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+- **Why does `useAuth()` connect `app-navigator.tsx` to `router.tsx`, `app/src/features/auth/index.ts`?**
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+- **Why does `loginUser()` connect `router.tsx` to `app-navigator.tsx`?**
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **Why does `useAuthLogin()` connect `router.tsx` to `cn`, `accounts-table.tsx`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **What connects `$schema`, `autoMemoryEnabled`, `disableBundledSkills` to the rest of the system?**
   _1657 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `errors.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.0821256038647343 - nodes in this community are weakly interconnected._
 - **Should `.agents/skills/design-screens/uiux/scripts/core.py` be split into smaller, more focused modules?**
   _Cohesion score 0.0990990990990991 - nodes in this community are weakly interconnected._
 - **Should `create_user_fixture` be split into smaller, more focused modules?**
   _Cohesion score 0.07101396698712135 - nodes in this community are weakly interconnected._
+- **Should `.agents/skills/grill-with-superpower/scripts/server.cjs` be split into smaller, more focused modules?**
+  _Cohesion score 0.05868118572292801 - nodes in this community are weakly interconnected._

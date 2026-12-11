@@ -595,13 +595,13 @@
     "semantic_hash": ""
   },
   "backend/app/config/prod.py": {
-    "mtime": 1792004162.982883,
-    "ast_hash": "d7b577668f94bdfed8cc9eaae8739202",
+    "mtime": 1796971980.5637362,
+    "ast_hash": "13895a282d358cc269a99547249ee3b4",
     "semantic_hash": ""
   },
   "backend/app/core/errors.py": {
-    "mtime": 1792517572.0169475,
-    "ast_hash": "ea7650512cb2dab1468971df0a144801",
+    "mtime": 1796971988.647539,
+    "ast_hash": "f30616d67a3f315e79a77a10ff112d19",
     "semantic_hash": ""
   },
   "backend/app/core/permissions.py": {

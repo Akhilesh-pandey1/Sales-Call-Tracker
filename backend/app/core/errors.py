@@ -1,6 +1,9 @@
 from typing import Any
-from flask import Flask, Response, jsonify
+from flask import Flask, Response, g, jsonify, request
+from sqlalchemy.exc import OperationalError
 from werkzeug.exceptions import HTTPException
+
+from backend.app.extensions import db
 
 
 class AppException(Exception):
@@ -14,11 +17,43 @@ class AppException(Exception):
         return result
 
 
+def run_read_request_again(app: Flask) -> Any | None:
+    read_only_methods: tuple[str, ...] = ("GET", "HEAD")
+    if request.method not in read_only_methods:
+        return None
+    if request.endpoint is None:
+        return None
+
+    endpoint_handler: Any | None = app.view_functions.get(request.endpoint)
+    if endpoint_handler is None:
+        return None
+
+    view_arguments: dict[str, Any] = request.view_args or {}
+    repeated_response: Any = endpoint_handler(**view_arguments)
+    return repeated_response
+
+
 def register_error_handlers(app: Flask) -> None:
     @app.errorhandler(AppException)
     def handle_app_exception(error: AppException) -> tuple[Response, int]:
         response: Response = jsonify(error.to_dict())
         status: int = error.status_code
+        return response, status
+
+    @app.errorhandler(OperationalError)
+    def handle_database_connection_error(error: OperationalError) -> Any:
+        retry_already_used: bool = g.get("database_retry_used", False)
+        if error.connection_invalidated and not retry_already_used:
+            g.database_retry_used = True
+            db.session.rollback()
+            repeated_response = run_read_request_again(app)
+            if repeated_response is not None:
+                return repeated_response
+
+        app.logger.exception(error)
+        fallback_message: str = "An unexpected error occurred."
+        response: Response = jsonify({"message": fallback_message})
+        status: int = 500
         return response, status
 
     @app.errorhandler(HTTPException)
